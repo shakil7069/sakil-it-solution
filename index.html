@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SAKIL IT SOLUTION - Computer, IT and Digital Services">
+<title>SAKIL IT SOLUTION</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#081426;color:white;line-height:1.7}
+:root{--gold:#e6bd68;--panel:#10233d;--muted:#bdc9d8}
+header{background:#0b1b31;border-bottom:1px solid #293d58;position:sticky;top:0;z-index:10}
+.nav{max-width:1150px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;font-size:21px;color:var(--gold)}
+nav{display:flex;gap:20px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:0;font-size:26px}
+.hero{padding:100px 20px;background:radial-gradient(ellipse at 80% 30%,#21456c,#081426 65%)}
+.container{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(35px,6vw,65px);line-height:1.2}
+.gold{color:var(--gold)}
+.hero p{color:var(--muted);margin:20px 0;max-width:650px}
+.btn{display:inline-block;padding:12px 22px;background:var(--gold);color:#102039;text-decoration:none;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.outline{display:inline-block;padding:11px 22px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:7px;margin-left:8px}
+section{padding:70px 20px}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{color:var(--gold);font-size:30px}
+.heading p{color:var(--muted)}
+.about{background:#0d1e35}
+.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.about-box,.contact-box{background:var(--panel);padding:27px;border:1px solid #29415e;border-radius:12px}
+.about-box h2,.contact-box h3{color:var(--gold);margin-bottom:15px}
+.about-box p,.contact-box p{color:var(--muted);margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);padding:25px;border:1px solid #29415e;border-radius:12px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card .symbol{font-size:34px}
+.card h3{color:var(--gold);margin:10px 0}
+.card p{color:var(--muted);font-size:14px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{background:#193454;padding:12px;border-radius:8px}
+form label{display:block;color:#e4eaf2}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #40536b;border-radius:7px;background:#09182b;color:white;font:inherit}
+textarea{min-height:110px;resize:vertical}
+footer{background:#050d19;text-align:center;padding:30px 15px;color:var(--muted)}
+footer strong{color:var(--gold)}
+.wa{position:fixed;right:17px;bottom:20px;background:#25D366;color:white;text-decoration:none;padding:12px 18px;border-radius:35px;font-weight:bold;z-index:20;box-shadow:0 3px 12px #0006}
+@media(max-width:750px){
+ .menu{display:block}
+ nav{display:none;position:absolute;top:60px;left:0;right:0;background:#0b1b31;padding:20px;flex-direction:column}
+ nav.show{display:flex}
+ .cards{grid-template-columns:1fr}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .hero{padding:75px 20px}
+ .outline{margin:12px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+ <div class="logo">SAKIL IT SOLUTION</div>
+ <button class="menu" onclick="toggleMenu()" aria-label="মেনু">☰</button>
+ <nav id="nav">
+  <a href="#home" onclick="closeMenu()">হোম</a>
+  <a href="#about" onclick="closeMenu()">আমাদের সম্পর্কে</a>
+  <a href="#services" onclick="closeMenu()">সেবাসমূহ</a>
+  <a href="#order" onclick="closeMenu()">অর্ডার</a>
+  <a href="#contact" onclick="closeMenu()">যোগাযোগ</a>
+ </nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+ <p class="gold">WELCOME TO OUR IT COMPANY</p>
+ <h1>আপনার ডিজিটাল সেবায়<br><span class="gold">SAKIL IT SOLUTION</span></h1>
+ <p>আধুনিক প্রযুক্তি ও ডিজিটাল সেবার মাধ্যমে আপনার কাজকে আরও সহজ ও সুন্দর করাই আমাদের লক্ষ্য।</p>
+ <a class="btn" href="#services">আমাদের সেবা</a>
+ <a class="outline" href="#contact">যোগাযোগ করুন</a>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+ <div>
+  <h2 class="gold">আমাদের সম্পর্কে</h2>
+  <p style="color:var(--muted);margin:15px 0">SAKIL IT SOLUTION একটি কম্পিউটার ও তথ্যপ্রযুক্তি সেবাভিত্তিক প্রতিষ্ঠান। আমরা কম্পিউটার, অনলাইন, ডিজাইন, ওয়েবসাইট ও সফটওয়্যার সংক্রান্ত সেবা প্রদান করি।</p>
+  <p><b class="gold">প্রতিষ্ঠাতা:</b> মোঃ সাকিল হোসেন</p>
+  <p><b class="gold">ঠিকানা:</b> নাঙ্গলকোট, কুমিল্লা</p>
+ </div>
+ <div class="about-box">
+  <h2>আমাদের লক্ষ্য</h2>
+  <div class="features">
+   <div class="feature">✓ মানসম্মত সেবা</div>
+   <div class="feature">✓ আধুনিক প্রযুক্তি</div>
+   <div class="feature">✓ বিশ্বস্ত সহযোগিতা</div>
+   <div class="feature">✓ ডিজিটাল সমাধান</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+ <div class="heading">
+  <h2>আমাদের সেবাসমূহ</h2>
+  <p>আপনার প্রয়োজনীয় ডিজিটাল সেবা এক জায়গায়</p>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="symbol">🖨️</div><h3>কম্পিউটার কম্পোজ ও প্রিন্টিং</h3><p>বাংলা ও ইংরেজি টাইপিং, ডকুমেন্ট তৈরি এবং প্রিন্টিং।</p></div>
+  <div class="card"><div class="symbol">🌐</div><h3>অনলাইন আবেদন</h3><p>বিভিন্ন অনলাইন ফরম পূরণ ও আবেদন সংক্রান্ত সহায়তা।</p></div>
+  <div class="card"><div class="symbol">🎨</div><h3>গ্রাফিক্স ডিজাইন</h3><p>ব্যানার, পোস্টার, লোগো ও ডিজিটাল ডিজাইন।</p></div>
+  <div class="card"><div class="symbol">💻</div><h3>ওয়েবসাইট তৈরি</h3><p>ব্যবসা ও প্রতিষ্ঠানের জন্য ওয়েবসাইট তৈরি।</p></div>
+  <div class="card"><div class="symbol">⚙️</div><h3>সফটওয়্যার তৈরি</h3><p>প্রতিষ্ঠানের প্রয়োজন অনুযায়ী সফটওয়্যার ডেভেলপমেন্ট।</p></div>
+  <div class="card"><div class="symbol">🎓</div><h3>কম্পিউটার প্রশিক্ষণ</h3><p>বেসিক কম্পিউটার ও অফিস অ্যাপ্লিকেশন প্রশিক্ষণ।</p></div>
+ </div>
+</div>
+</section>
+
+<section id="order" class="about">
+<div class="container">
+ <div class="heading">
+  <h2>অনলাইন সার্ভিস অর্ডার</h2>
+  <p>আপনার প্রয়োজনীয় সেবা নির্বাচন করে আবেদন করুন</p>
+ </div>
+ <div class="contact-box" style="max-width:650px;margin:auto">
+  <form id="orderForm">
+   <label>আপনার নাম</label>
+   <input id="orderName" required placeholder="নাম লিখুন">
+   <label>মোবাইল নম্বর</label>
+   <input id="orderPhone" type="tel" required placeholder="মোবাইল নম্বর">
+   <label>সেবার নাম</label>
+   <select id="orderService" required>
+    <option value="">সেবা নির্বাচন করুন</option>
+    <option>কম্পিউটার কম্পোজ ও প্রিন্টিং</option>
+    <option>অনলাইন আবেদন</option>
+    <option>গ্রাফিক্স ডিজাইন</option>
+    <option>ওয়েবসাইট তৈরি</option>
+    <option>সফটওয়্যার তৈরি</option>
+    <option>কম্পিউটার প্রশিক্ষণ</option>
+   </select>
+   <label>বিস্তারিত লিখুন</label>
+   <textarea id="orderMessage" placeholder="আপনার কাজের বিবরণ"></textarea>
+   <button class="btn" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+  </form>
+ </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+ <div class="heading">
+  <h2>যোগাযোগ করুন</h2>
+  <p>আপনার প্রয়োজনীয় সেবার জন্য আমাদের সঙ্গে যোগাযোগ করুন</p>
+ </div>
+ <div class="contact-grid">
+  <div class="contact-box">
+   <h3>প্রতিষ্ঠানের তথ্য</h3>
+   <p>🏢 SAKIL IT SOLUTION</p>
+   <p>👤 মোঃ সাকিল হোসেন</p>
+   <p>📍 নাঙ্গলকোট, কুমিল্লা</p>
+   <p>📞 01891597069</p>
+   <p>💬 WhatsApp যোগাযোগ</p>
+   <a class="btn" href="https://wa.me/8801891597069" target="_blank" rel="noopener">WhatsApp খুলুন</a>
+  </div>
+  <div class="contact-box">
+   <h3>আমাদের বার্তা পাঠান</h3>
+   <form id="contactForm">
+    <label>আপনার নাম</label>
+    <input id="name" required placeholder="আপনার নাম">
+    <label>মোবাইল নম্বর</label>
+    <input id="phone" required type="tel" placeholder="মোবাইল নম্বর">
+    <label>আপনার বার্তা</label>
+    <textarea id="message" required placeholder="আপনার বার্তা লিখুন"></textarea>
+    <button class="btn" type="submit">WhatsApp-এ পাঠান</button>
+   </form>
+  </div>
+ </div>
+</div>
+</section>
+
+<footer>
+ <strong>SAKIL IT SOLUTION</strong>
+ <p>আপনার ডিজিটাল সেবায়, আমরা আছি পাশে।</p>
+ <p>প্রতিষ্ঠাতা ও পরিচালক: মোঃ সাকিল হোসেন</p>
+ <p>ঠিকানা: নাঙ্গলকোট, কুমিল্লা</p>
+ <p>© <span id="year"></span> SAKIL IT SOLUTION. All Rights Reserved.</p>
+</footer>
+
+<a class="wa" href="https://wa.me/8801891597069" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+const WHATSAPP="8801891597069";
+
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("show");
+}
+function closeMenu(){
+ document.getElementById("nav").classList.remove("show");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function sendWhatsApp(text){
+ const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text);
+ window.open(url,"_blank");
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const text=
+ "SAKIL IT SOLUTION - নতুন সার্ভিস অর্ডার\n"+
+ "নাম: "+document.getElementById("orderName").value.trim()+"\n"+
+ "মোবাইল: "+document.getElementById("orderPhone").value.trim()+"\n"+
+ "সেবা: "+document.getElementById("orderService").value+"\n"+
+ "বিস্তারিত: "+document.getElementById("orderMessage").value.trim();
+ sendWhatsApp(text);
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const text=
+ "SAKIL IT SOLUTION - যোগাযোগ\n"+
+ "নাম: "+document.getElementById("name").value.trim()+"\n"+
+ "মোবাইল: "+document.getElementById("phone").value.trim()+"\n"+
+ "বার্তা: "+document.getElementById("message").value.trim();
+ sendWhatsApp(text);
+});
+</script>
+</body>
+</html>
