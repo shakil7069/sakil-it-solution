@@ -4,232 +4,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SAKIL IT SOLUTION - Computer, IT and Digital Services">
-<title>SAKIL IT SOLUTION</title>
+<title>SAKIL IT SOLUTION - Digital Office</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#081426;color:white;line-height:1.7}
-:root{--gold:#e6bd68;--panel:#10233d;--muted:#bdc9d8}
-header{background:#0b1b31;border-bottom:1px solid #293d58;position:sticky;top:0;z-index:10}
-.nav{max-width:1150px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;font-size:21px;color:var(--gold)}
-nav{display:flex;gap:20px}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.menu{display:none;background:none;color:white;border:0;font-size:26px}
-.hero{padding:100px 20px;background:radial-gradient(ellipse at 80% 30%,#21456c,#081426 65%)}
-.container{max-width:1100px;margin:auto}
-.hero h1{font-size:clamp(35px,6vw,65px);line-height:1.2}
-.gold{color:var(--gold)}
-.hero p{color:var(--muted);margin:20px 0;max-width:650px}
-.btn{display:inline-block;padding:12px 22px;background:var(--gold);color:#102039;text-decoration:none;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-.outline{display:inline-block;padding:11px 22px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:7px;margin-left:8px}
-section{padding:70px 20px}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{color:var(--gold);font-size:30px}
-.heading p{color:var(--muted)}
-.about{background:#0d1e35}
-.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
-.about-box,.contact-box{background:var(--panel);padding:27px;border:1px solid #29415e;border-radius:12px}
-.about-box h2,.contact-box h3{color:var(--gold);margin-bottom:15px}
-.about-box p,.contact-box p{color:var(--muted);margin-bottom:8px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--panel);padding:25px;border:1px solid #29415e;border-radius:12px;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.card .symbol{font-size:34px}
-.card h3{color:var(--gold);margin:10px 0}
-.card p{color:var(--muted);font-size:14px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feature{background:#193454;padding:12px;border-radius:8px}
-form label{display:block;color:#e4eaf2}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #40536b;border-radius:7px;background:#09182b;color:white;font:inherit}
-textarea{min-height:110px;resize:vertical}
-footer{background:#050d19;text-align:center;padding:30px 15px;color:var(--muted)}
-footer strong{color:var(--gold)}
-.wa{position:fixed;right:17px;bottom:20px;background:#25D366;color:white;text-decoration:none;padding:12px 18px;border-radius:35px;font-weight:bold;z-index:20;box-shadow:0 3px 12px #0006}
-@media(max-width:750px){
- .menu{display:block}
- nav{display:none;position:absolute;top:60px;left:0;right:0;background:#0b1b31;padding:20px;flex-direction:column}
- nav.show{display:flex}
- .cards{grid-template-columns:1fr}
- .about-grid,.contact-grid{grid-template-columns:1fr}
- .hero{padding:75px 20px}
- .outline{margin:12px 0 0}
+*{box-sizing:border-box}
+body{margin:0;background:#091326;color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif}
+:root{--gold:#dfbd70;--panel:#14243c;--muted:#b8c6d8}
+header{background:#101f35;padding:16px 20px;border-bottom:1px solid #33445c;display:flex;justify-content:space-between;align-items:center}
+header h2{color:var(--gold);font-size:19px;margin:0}
+header small{color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+aside{width:230px;background:#0e1c31;padding:20px 12px}
+aside button{width:100%;display:block;text-align:left;background:transparent;color:white;border:0;padding:13px;border-radius:7px;margin-bottom:5px;font-size:15px;cursor:pointer}
+aside button:hover,aside button.active{background:#263b59;color:var(--gold)}
+main{flex:1;padding:25px;min-width:0}
+h1{font-size:27px;margin:0 0 8px}
+.sub{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.card{background:var(--panel);border:1px solid #293e5b;border-radius:12px;padding:20px}
+.card h3{color:var(--gold);margin:5px 0}
+.card .num{font-size:30px;font-weight:bold}
+button,.btn{background:var(--gold);color:#102039;border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
+.secondary{background:#263b59;color:white}
+.danger{background:#963c48;color:white}
+input,textarea,select{width:100%;padding:12px;background:#0a1729;color:white;border:1px solid #40536a;border-radius:7px;margin:7px 0 15px;font:inherit}
+textarea{min-height:140px;resize:vertical}
+label{color:var(--muted);font-size:14px}
+.panel{background:var(--panel);padding:20px;border:1px solid #293e5b;border-radius:12px;margin:15px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;border-bottom:1px solid #34445a;flex-wrap:wrap}
+.item:last-child{border-bottom:0}
+.item p{color:var(--muted);margin:4px 0;font-size:13px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.section{display:none}
+.section.active{display:block}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.link{color:var(--gold);overflow-wrap:anywhere}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+#editor{font-family:monospace;min-height:300px;white-space:pre;tab-size:2}
+@media(max-width:760px){
+ .layout{display:block}
+ aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+ aside button{min-width:120px;width:auto;text-align:center;margin:0 3px;font-size:13px}
+ main{padding:15px}
+ .grid{grid-template-columns:1fr 1fr}
+ header{align-items:flex-start;gap:8px;flex-direction:column}
 }
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="nav">
- <div class="logo">SAKIL IT SOLUTION</div>
- <button class="menu" onclick="toggleMenu()" aria-label="মেনু">☰</button>
- <nav id="nav">
-  <a href="#home" onclick="closeMenu()">হোম</a>
-  <a href="#about" onclick="closeMenu()">আমাদের সম্পর্কে</a>
-  <a href="#services" onclick="closeMenu()">সেবাসমূহ</a>
-  <a href="#order" onclick="closeMenu()">অর্ডার</a>
-  <a href="#contact" onclick="closeMenu()">যোগাযোগ</a>
- </nav>
-</div>
+ <div>
+  <h2>SAKIL IT SOLUTION</h2>
+  <small>MY DIGITAL OFFICE & DEVELOPER WORKSPACE</small>
+ </div>
+ <small>Founder: মোঃ সাকিল হোসেন</small>
 </header>
 
-<section class="hero" id="home">
-<div class="container">
- <p class="gold">WELCOME TO OUR IT COMPANY</p>
- <h1>আপনার ডিজিটাল সেবায়<br><span class="gold">SAKIL IT SOLUTION</span></h1>
- <p>আধুনিক প্রযুক্তি ও ডিজিটাল সেবার মাধ্যমে আপনার কাজকে আরও সহজ ও সুন্দর করাই আমাদের লক্ষ্য।</p>
- <a class="btn" href="#services">আমাদের সেবা</a>
- <a class="outline" href="#contact">যোগাযোগ করুন</a>
-</div>
+<div class="layout">
+<aside>
+ <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+ <button onclick="showPage('files',this)">📁 My Files</button>
+ <button onclick="showPage('codes',this)">💻 My Codes</button>
+ <button onclick="showPage('websites',this)">🌐 My Websites</button>
+ <button onclick="showPage('projects',this)">⚙️ My Projects</button>
+ <button onclick="showPage('editorPage',this)">📝 Code Editor</button>
+ <button onclick="showPage('cloud',this)">☁️ Cloud Storage</button>
+ <button onclick="showPage('backup',this)">🔐 Backup</button>
+</aside>
+
+<main>
+
+<section id="dashboard" class="section active">
+ <h1>ডিজিটাল অফিস ড্যাশবোর্ড</h1>
+ <p class="sub">আপনার সকল ডিজিটাল কাজ এক জায়গায় পরিচালনা করুন।</p>
+ <div class="grid">
+  <div class="card"><div>📁 My Files</div><div class="num" id="fileCount">0</div><small>ফাইলের রেকর্ড</small></div>
+  <div class="card"><div>💻 My Codes</div><div class="num" id="codeCount">0</div><small>সংরক্ষিত কোড</small></div>
+  <div class="card"><div>🌐 Websites</div><div class="num" id="webCount">0</div><small>ওয়েবসাইট</small></div>
+  <div class="card"><div>⚙️ Projects</div><div class="num" id="projectCount">0</div><small>প্রজেক্ট</small></div>
+ </div>
+ <div class="panel">
+  <h3 style="color:var(--gold)">স্বাগতম, মোঃ সাকিল হোসেন</h3>
+  <p>আপনার SAKIL IT SOLUTION ডিজিটাল অফিসে স্বাগতম।</p>
+  <p>ঠিকানা: নাঙ্গলকোট, কুমিল্লা</p>
+ </div>
+ <div class="panel">
+  <h3>দ্রুত কাজ</h3>
+  <button onclick="showPage('codes')">নতুন কোড</button>
+  <button onclick="showPage('websites')" class="secondary">ওয়েবসাইট যোগ</button>
+  <button onclick="showPage('projects')" class="secondary">প্রজেক্ট যোগ</button>
+ </div>
 </section>
 
-<section class="about" id="about">
-<div class="container about-grid">
- <div>
-  <h2 class="gold">আমাদের সম্পর্কে</h2>
-  <p style="color:var(--muted);margin:15px 0">SAKIL IT SOLUTION একটি কম্পিউটার ও তথ্যপ্রযুক্তি সেবাভিত্তিক প্রতিষ্ঠান। আমরা কম্পিউটার, অনলাইন, ডিজাইন, ওয়েবসাইট ও সফটওয়্যার সংক্রান্ত সেবা প্রদান করি।</p>
-  <p><b class="gold">প্রতিষ্ঠাতা:</b> মোঃ সাকিল হোসেন</p>
-  <p><b class="gold">ঠিকানা:</b> নাঙ্গলকোট, কুমিল্লা</p>
+<section id="files" class="section">
+ <h1>📁 My Files</h1>
+ <p class="sub">আপনার ডকুমেন্ট ও ফাইলের তালিকা পরিচালনা করুন।</p>
+ <div class="panel">
+  <label>ফাইল নির্বাচন করুন</label>
+  <input type="file" id="fileInput" multiple>
+  <button onclick="addFiles()">ফাইলের তালিকায় যোগ করুন</button>
+  <p class="sub">এখানে ফাইলের নাম ও তথ্য রাখা হবে। মূল ফাইল Google Drive-এ আপলোড করতে Drive সংযোগ প্রয়োজন।</p>
  </div>
- <div class="about-box">
-  <h2>আমাদের লক্ষ্য</h2>
-  <div class="features">
-   <div class="feature">✓ মানসম্মত সেবা</div>
-   <div class="feature">✓ আধুনিক প্রযুক্তি</div>
-   <div class="feature">✓ বিশ্বস্ত সহযোগিতা</div>
-   <div class="feature">✓ ডিজিটাল সমাধান</div>
+ <div class="panel" id="fileList"></div>
+</section>
+
+<section id="codes" class="section">
+ <h1>💻 My Codes</h1>
+ <p class="sub">আপনার সকল প্রোগ্রামিং কোড সংরক্ষণ করুন।</p>
+ <div class="panel">
+  <label>কোডের নাম</label>
+  <input id="codeName" placeholder="যেমন: School Website">
+  <label>ভাষা</label>
+  <select id="codeLang">
+   <option>HTML</option><option>CSS</option><option>JavaScript</option>
+   <option>PHP</option><option>Python</option><option>Other</option>
+  </select>
+  <label>কোড লিখুন</label>
+  <textarea id="codeText" placeholder="এখানে আপনার কোড লিখুন..."></textarea>
+  <button onclick="saveCode()">কোড সংরক্ষণ</button>
+ </div>
+ <div class="panel" id="codeList"></div>
+</section>
+
+<section id="websites" class="section">
+ <h1>🌐 My Websites</h1>
+ <p class="sub">আপনার তৈরি করা ওয়েবসাইটের তালিকা।</p>
+ <div class="panel">
+  <label>ওয়েবসাইটের নাম</label>
+  <input id="webName" placeholder="Website Name">
+  <label>ওয়েবসাইটের লিংক</label>
+  <input id="webUrl" type="url" placeholder="https://example.com">
+  <label>বিবরণ</label>
+  <textarea id="webDesc" placeholder="ওয়েবসাইট সম্পর্কে লিখুন"></textarea>
+  <button onclick="saveWebsite()">ওয়েবসাইট যোগ করুন</button>
+ </div>
+ <div class="panel" id="webList"></div>
+</section>
+
+<section id="projects" class="section">
+ <h1>⚙️ My Projects</h1>
+ <p class="sub">আপনার সফটওয়্যার ও অন্যান্য প্রজেক্ট পরিচালনা করুন।</p>
+ <div class="panel">
+  <label>প্রজেক্টের নাম</label>
+  <input id="projectName" placeholder="Project Name">
+  <label>প্রজেক্টের ধরন</label>
+  <select id="projectType">
+   <option>Website</option><option>Software</option>
+   <option>Android App</option><option>Other</option>
+  </select>
+  <label>প্রজেক্টের বিবরণ</label>
+  <textarea id="projectDesc" placeholder="বিবরণ লিখুন"></textarea>
+  <button onclick="saveProject()">প্রজেক্ট যোগ করুন</button>
+ </div>
+ <div class="panel" id="projectList"></div>
+</section>
+
+<section id="editorPage" class="section">
+ <h1>📝 Code Editor</h1>
+ <p class="sub">HTML, CSS ও JavaScript কোড লিখুন এবং ব্রাউজারে পরীক্ষা করুন।</p>
+ <div class="panel">
+  <label>ফাইলের নাম</label>
+  <input id="editorName" value="index.html">
+  <label>কোড</label>
+  <textarea id="editor" placeholder="এখানে HTML কোড লিখুন"></textarea>
+  <div class="actions">
+   <button onclick="downloadCode()">ডাউনলোড</button>
+   <button class="secondary" onclick="previewCode()">Preview</button>
+   <button class="secondary" onclick="saveEditorCode()">লোকাল তালিকায় রাখুন</button>
   </div>
+  <p class="sub">Preview নতুন ট্যাবে খুলবে।</p>
  </div>
-</div>
 </section>
 
-<section id="services">
-<div class="container">
- <div class="heading">
-  <h2>আমাদের সেবাসমূহ</h2>
-  <p>আপনার প্রয়োজনীয় ডিজিটাল সেবা এক জায়গায়</p>
+<section id="cloud" class="section">
+ <h1>☁️ Cloud Storage</h1>
+ <p class="sub">আপনার ক্লাউড স্টোরেজ ব্যবহারের জন্য সংযোগ করুন।</p>
+ <div class="panel">
+  <h3 style="color:var(--gold)">Google Drive</h3>
+  <p>ডকুমেন্ট, ছবি, PDF, Excel ও অন্যান্য ফাইল সংরক্ষণের জায়গা।</p>
+  <br>
+  <a class="btn" href="https://drive.google.com/" target="_blank" rel="noopener">Google Drive খুলুন</a>
  </div>
- <div class="cards">
-  <div class="card"><div class="symbol">🖨️</div><h3>কম্পিউটার কম্পোজ ও প্রিন্টিং</h3><p>বাংলা ও ইংরেজি টাইপিং, ডকুমেন্ট তৈরি এবং প্রিন্টিং।</p></div>
-  <div class="card"><div class="symbol">🌐</div><h3>অনলাইন আবেদন</h3><p>বিভিন্ন অনলাইন ফরম পূরণ ও আবেদন সংক্রান্ত সহায়তা।</p></div>
-  <div class="card"><div class="symbol">🎨</div><h3>গ্রাফিক্স ডিজাইন</h3><p>ব্যানার, পোস্টার, লোগো ও ডিজিটাল ডিজাইন।</p></div>
-  <div class="card"><div class="symbol">💻</div><h3>ওয়েবসাইট তৈরি</h3><p>ব্যবসা ও প্রতিষ্ঠানের জন্য ওয়েবসাইট তৈরি।</p></div>
-  <div class="card"><div class="symbol">⚙️</div><h3>সফটওয়্যার তৈরি</h3><p>প্রতিষ্ঠানের প্রয়োজন অনুযায়ী সফটওয়্যার ডেভেলপমেন্ট।</p></div>
-  <div class="card"><div class="symbol">🎓</div><h3>কম্পিউটার প্রশিক্ষণ</h3><p>বেসিক কম্পিউটার ও অফিস অ্যাপ্লিকেশন প্রশিক্ষণ।</p></div>
+ <div class="panel">
+  <h3 style="color:var(--gold)">GitHub</h3>
+  <p>আপনার HTML, CSS, JavaScript ও অন্যান্য কোড সংরক্ষণ করুন।</p>
+  <br>
+  <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub খুলুন</a>
  </div>
-</div>
+ <div class="panel">
+  <p>নোট: এই বাটনগুলো GitHub ও Drive খুলবে। এখনো স্বয়ংক্রিয় API সংযোগ চালু হয়নি।</p>
+ </div>
 </section>
 
-<section id="order" class="about">
-<div class="container">
- <div class="heading">
-  <h2>অনলাইন সার্ভিস অর্ডার</h2>
-  <p>আপনার প্রয়োজনীয় সেবা নির্বাচন করে আবেদন করুন</p>
+<section id="backup" class="section">
+ <h1>🔐 Backup & Restore</h1>
+ <p class="sub">আপনার ডিজিটাল অফিসের রেকর্ডের ব্যাকআপ রাখুন।</p>
+ <div class="panel">
+  <h3>Backup Download</h3>
+  <p>আপনার সংরক্ষিত কোড, ওয়েবসাইট ও প্রজেক্টের JSON ব্যাকআপ নিন।</p><br>
+  <button onclick="backupData()">ব্যাকআপ ডাউনলোড</button>
  </div>
- <div class="contact-box" style="max-width:650px;margin:auto">
-  <form id="orderForm">
-   <label>আপনার নাম</label>
-   <input id="orderName" required placeholder="নাম লিখুন">
-   <label>মোবাইল নম্বর</label>
-   <input id="orderPhone" type="tel" required placeholder="মোবাইল নম্বর">
-   <label>সেবার নাম</label>
-   <select id="orderService" required>
-    <option value="">সেবা নির্বাচন করুন</option>
-    <option>কম্পিউটার কম্পোজ ও প্রিন্টিং</option>
-    <option>অনলাইন আবেদন</option>
-    <option>গ্রাফিক্স ডিজাইন</option>
-    <option>ওয়েবসাইট তৈরি</option>
-    <option>সফটওয়্যার তৈরি</option>
-    <option>কম্পিউটার প্রশিক্ষণ</option>
-   </select>
-   <label>বিস্তারিত লিখুন</label>
-   <textarea id="orderMessage" placeholder="আপনার কাজের বিবরণ"></textarea>
-   <button class="btn" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
-  </form>
+ <div class="panel">
+  <h3>Restore Backup</h3>
+  <label>আগের ব্যাকআপ ফাইল নির্বাচন করুন</label>
+  <input type="file" id="restoreFile" accept=".json,application/json">
+  <button onclick="restoreData()">ব্যাকআপ ফিরিয়ে আনুন</button>
+  <p class="sub">Restore করলে বর্তমান তালিকা প্রতিস্থাপিত হবে। আগে ব্যাকআপ নিন।</p>
  </div>
-</div>
 </section>
 
-<section id="contact">
-<div class="container">
- <div class="heading">
-  <h2>যোগাযোগ করুন</h2>
-  <p>আপনার প্রয়োজনীয় সেবার জন্য আমাদের সঙ্গে যোগাযোগ করুন</p>
- </div>
- <div class="contact-grid">
-  <div class="contact-box">
-   <h3>প্রতিষ্ঠানের তথ্য</h3>
-   <p>🏢 SAKIL IT SOLUTION</p>
-   <p>👤 মোঃ সাকিল হোসেন</p>
-   <p>📍 নাঙ্গলকোট, কুমিল্লা</p>
-   <p>📞 01891597069</p>
-   <p>💬 WhatsApp যোগাযোগ</p>
-   <a class="btn" href="https://wa.me/8801891597069" target="_blank" rel="noopener">WhatsApp খুলুন</a>
-  </div>
-  <div class="contact-box">
-   <h3>আমাদের বার্তা পাঠান</h3>
-   <form id="contactForm">
-    <label>আপনার নাম</label>
-    <input id="name" required placeholder="আপনার নাম">
-    <label>মোবাইল নম্বর</label>
-    <input id="phone" required type="tel" placeholder="মোবাইল নম্বর">
-    <label>আপনার বার্তা</label>
-    <textarea id="message" required placeholder="আপনার বার্তা লিখুন"></textarea>
-    <button class="btn" type="submit">WhatsApp-এ পাঠান</button>
-   </form>
-  </div>
- </div>
+</main>
 </div>
-</section>
 
 <footer>
- <strong>SAKIL IT SOLUTION</strong>
- <p>আপনার ডিজিটাল সেবায়, আমরা আছি পাশে।</p>
- <p>প্রতিষ্ঠাতা ও পরিচালক: মোঃ সাকিল হোসেন</p>
- <p>ঠিকানা: নাঙ্গলকোট, কুমিল্লা</p>
- <p>© <span id="year"></span> SAKIL IT SOLUTION. All Rights Reserved.</p>
+ <strong>SAKIL IT SOLUTION</strong><br>
+ My Digital Office | Founder: মোঃ সাকিল হোসেন
 </footer>
 
-<a class="wa" href="https://wa.me/8801891597069" target="_blank" rel="noopener">💬 WhatsApp</a>
-
 <script>
-const WHATSAPP="8801891597069";
+const DBKEY="sakil_digital_office_v1";
+let data={files:[],codes:[],websites:[],projects:[]};
 
-function toggleMenu(){
- document.getElementById("nav").classList.toggle("show");
+function load(){
+ try{
+  const old=JSON.parse(localStorage.getItem(DBKEY));
+  if(old && typeof old==="object") data={...data,...old};
+ }catch(e){console.log("Data could not be read")}
+ render();
 }
-function closeMenu(){
- document.getElementById("nav").classList.remove("show");
+function persist(){
+ try{
+  localStorage.setItem(DBKEY,JSON.stringify(data));
+  render();
+ }catch(e){
+  alert("ব্রাউজারের স্টোরেজ পূর্ণ হয়েছে। ব্যাকআপ নিয়ে কিছু তথ্য মুছুন।");
+ }
 }
-document.getElementById("year").textContent=new Date().getFullYear();
-
-function sendWhatsApp(text){
- const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text);
+function showPage(id,btn){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("aside button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function row(title,desc,buttons){
+ return `<div class="item"><div><b>${esc(title)}</b><p>${esc(desc)}</p></div><div class="actions">${buttons}</div></div>`;
+}
+function del(type,id){
+ if(!confirm("আপনি কি এটি মুছতে চান?"))return;
+ data[type]=data[type].filter(x=>x.id!==id);
+ persist();
+}
+function render(){
+ ["files","codes","websites","projects"].forEach(t=>{
+  const el=document.getElementById(t==="files"?"fileList":t==="codes"?"codeList":t==="websites"?"webList":"projectList");
+  el.innerHTML=data[t].length?data[t].map(x=>{
+   let buttons=`<button class="danger" onclick="del('${t}',${x.id})">মুছুন</button>`;
+   if(t==="codes")buttons=`<button onclick="editCode(${x.id})" class="secondary">এডিট</button><button onclick="downloadSaved(${x.id})">ডাউনলোড</button>`+buttons;
+   if(t==="websites" && x.url)buttons=`<a class="btn" target="_blank" rel="noopener" href="${esc(x.url)}">খুলুন</a>`+buttons;
+   return row(x.name,x.desc||x.lang||x.type||x.size||"",buttons);
+  }).join(""):'<div class="empty">এখনো কোনো তথ্য যোগ করা হয়নি।</div>';
+ });
+ document.getElementById("fileCount").textContent=data.files.length;
+ document.getElementById("codeCount").textContent=data.codes.length;
+ document.getElementById("webCount").textContent=data.websites.length;
+ document.getElementById("projectCount").textContent=data.projects.length;
+}
+function addFiles(){
+ const input=document.getElementById("fileInput");
+ [...input.files].forEach(f=>data.files.push({
+  id:Date.now()+Math.random(),name:f.name,size:Math.round(f.size/1024)+" KB",
+  desc:"ফাইলের নামের রেকর্ড; মূল ফাইল ক্লাউডে আপলোড হয়নি"
+ }));
+ persist();input.value="";
+ alert("ফাইলের তথ্য তালিকায় যোগ হয়েছে।");
+}
+function saveCode(){
+ const name=document.getElementById("codeName").value.trim();
+ const text=document.getElementById("codeText").value;
+ if(!name||!text)return alert("নাম ও কোড লিখুন।");
+ data.codes.push({id:Date.now(),name,lang:document.getElementById("codeLang").value,text,desc:"Code: "+document.getElementById("codeLang").value});
+ persist();
+ document.getElementById("codeName").value="";
+ document.getElementById("codeText").value="";
+}
+function editCode(id){
+ const x=data.codes.find(a=>a.id===id);if(!x)return;
+ document.getElementById("editorName").value=x.name;
+ document.getElementById("editor").value=x.text;
+ showPage("editorPage");
+}
+function downloadSaved(id){
+ const x=data.codes.find(a=>a.id===id);if(x)downloadText(x.name,x.text);
+}
+function saveEditorCode(){
+ const name=document.getElementById("editorName").value.trim()||"code.txt";
+ const text=document.getElementById("editor").value;
+ if(!text)return alert("কোড লিখুন।");
+ data.codes.push({id:Date.now(),name,lang:"Code Editor",text,desc:"Code Editor"});
+ persist();alert("কোড সংরক্ষিত হয়েছে।");
+}
+function downloadText(name,text){
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadCode(){
+ downloadText(document.getElementById("editorName").value||"index.html",document.getElementById("editor").value);
+}
+function previewCode(){
+ const content=document.getElementById("editor").value;
+ const blob=new Blob([content],{type:"text/html"});
+ const url=URL.createObjectURL(blob);
  window.open(url,"_blank");
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-
-document.getElementById("orderForm").addEventListener("submit",function(e){
- e.preventDefault();
- const text=
- "SAKIL IT SOLUTION - নতুন সার্ভিস অর্ডার\n"+
- "নাম: "+document.getElementById("orderName").value.trim()+"\n"+
- "মোবাইল: "+document.getElementById("orderPhone").value.trim()+"\n"+
- "সেবা: "+document.getElementById("orderService").value+"\n"+
- "বিস্তারিত: "+document.getElementById("orderMessage").value.trim();
- sendWhatsApp(text);
-});
-
-document.getElementById("contactForm").addEventListener("submit",function(e){
- e.preventDefault();
- const text=
- "SAKIL IT SOLUTION - যোগাযোগ\n"+
- "নাম: "+document.getElementById("name").value.trim()+"\n"+
- "মোবাইল: "+document.getElementById("phone").value.trim()+"\n"+
- "বার্তা: "+document.getElementById("message").value.trim();
- sendWhatsApp(text);
-});
+function saveWebsite(){
+ const name=document.getElementById("webName").value.trim();
+ const url=document.getElementById("webUrl").value.trim();
+ if(!name||!url)return alert("নাম ও ওয়েবসাইটের লিংক দিন।");
+ try{if(!["http:","https:"].includes(new URL(url).protocol))throw Error();}
+ catch(e){return alert("সঠিক ওয়েবসাইট লিংক দিন।");}
+ data.websites.push({id:Date.now(),name,url,desc:document.getElementById("webDesc").value});
+ persist();
+ ["webName","webUrl","webDesc"].forEach(id=>document.getElementById(id).value="");
+}
+function saveProject(){
+ const name=document.getElementById("projectName").value.trim();
+ if(!name)return alert("প্রজেক্টের নাম দিন।");
+ data.projects.push({id:Date.now(),name,type:document.getElementById("projectType").value,desc:document.getElementById("projectDesc").value});
+ persist();
+ ["projectName","projectDesc"].forEach(id=>document.getElementById(id).value="");
+}
+function backupData(){
+ downloadText("sakil-office-backup.json",JSON.stringify(data,null,2));
+}
+function restoreData(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("ব্যাকআপ ফাইল নির্বাচন করুন।");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const x=JSON.parse(reader.result);
+   if(!x||!Array.isArray(x.files)||!Array.isArray(x.codes)||!Array.isArray(x.websites)||!Array.isArray(x.projects))throw Error();
+   if(!confirm("বর্তমান তালিকা প্রতিস্থাপন করবেন?"))return;
+   data=x;persist();alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে।");
+  }catch(e){alert("সঠিক ব্যাকআপ JSON ফাইল নয়।");}
+ };
+ reader.readAsText(file);
+}
+load();
 </script>
 </body>
 </html>
